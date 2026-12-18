@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121212" />
+    <title>Mode Hors Ligne — PMB GROUP SARL (Kinshasa)</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #121212;
+        --surface: #1c1c1e;
+        --surface-2: #262626;
+        --border: rgba(255, 255, 255, 0.12);
+        --gold: #c5b358;
+        --blue: #229ed9;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --amber: #f59e0b;
+        --emerald: #34d399;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 10%, rgba(34, 158, 217, 0.12), transparent 45%),
+          radial-gradient(circle at 80% 90%, rgba(197, 179, 88, 0.12), transparent 45%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 640px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        object-fit: cover;
+        border: 1px solid rgba(197, 179, 88, 0.65);
+        background: #121212;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-sub {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--gold);
+      }
+
+      .status-box {
+        margin-top: 20px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+      }
+
+      .status-box.online {
+        background: rgba(52, 211, 153, 0.12);
+        border-color: rgba(52, 211, 153, 0.4);
+      }
+
+      .status-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fde68a;
+      }
+
+      .status-box.online .status-title {
+        color: var(--emerald);
+      }
+
+      .status-desc {
+        margin: 6px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--text);
+      }
+
+      .sync-note {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .sync-note strong {
+        color: var(--text);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+      }
+
+      .btn-primary {
+        background: var(--blue);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.92;
+      }
+
+      .btn-secondary {
+        background: var(--surface-2);
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: #303034;
+      }
+
+      .branches {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+
+      .section-label {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 8px;
+      }
+
+      .branch-item {
+        padding: 9px 11px;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .contacts {
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .contacts strong {
+        color: var(--text);
+      }
+
+      .legal {
+        margin-top: 18px;
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <header class="header">
+        <img
+          src="/logo-pmb.jpeg"
+          alt="Logo PMB GROUP SARL"
+          class="logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1 class="brand-title">PMB GROUP SARL</h1>
+          <p class="brand-sub">Kinshasa, RDC · RCCM/24-A-04653 · Id. Nat/01-G4701-N52717A</p>
+        </div>
+      </header>
+
+      <section id="status-box" class="status-box" role="status" aria-live="polite">
+        <p id="status-title" class="status-title">
+          Connexion Internet interrompue ou instable à Kinshasa
+        </p>
+        <p id="status-desc" class="status-desc">
+          Le réseau mobile ou Wi-Fi semble momentanément indisponible. Vous pouvez consulter les
+          données déjà mises en cache ou réessayer dès le retour du signal.
+        </p>
+      </section>
+
+      <div id="sync-note" class="sync-note">
+        <strong>Synchronisation en arrière-plan :</strong>
+        <span id="sync-text">
+          Toute demande de devis, message ou mise à jour saisi hors ligne est conservé localement
+          et sera envoyé automatiquement dès que la connexion se stabilise.
+        </span>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="retry-btn" class="btn btn-primary">
+          Réessayer la connexion
+        </button>
+        <a href="/" class="btn btn-secondary">
+          Ouvrir le portail en cache
+        </a>
+      </div>
+
+      <section class="branches" aria-label="Les 6 branches PMB GROUP SARL">
+        <p class="section-label">Nos 6 branches opérationnelles à Kinshasa</p>
+        <div class="grid">
+          <div class="branch-item">01. PMB Shop</div>
+          <div class="branch-item">02. PMB Store</div>
+          <div class="branch-item">03. PMB Transport</div>
+          <div class="branch-item">04. PMB Immo</div>
+          <div class="branch-item">05. PMB Event</div>
+          <div class="branch-item">06. PMB Fondation</div>
+        </div>
+      </section>
+
+      <section class="contacts" aria-label="Contacts directs hors ligne">
+        <div>
+          <strong>Siège local :</strong> Bandal Synkin, Arrêt Station Tshibangu, Réf. Immeuble
+          Vodacom, Croisement des avenues Kisangani et Sundi N°1 — Kinshasa, RDC.
+        </div>
+        <div>
+          <strong>Lignes directes &amp; WhatsApp :</strong> +243 89 66 60 558 · +243 96 23 00 003 ·
+          +243 83 39 93 994
+        </div>
+        <div><strong>E-mail :</strong> mboziprisca37@gmail.com</div>
+      </section>
+
+      <p class="legal">
+        © 2026 Beny Matondo. Tous droits réservés. · Droits réservés aux créateurs du site web.
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var retryBtn = document.getElementById('retry-btn');
+        var statusBox = document.getElementById('status-box');
+        var statusTitle = document.getElementById('status-title');
+        var statusDesc = document.getElementById('status-desc');
+        var syncText = document.getElementById('sync-text');
+
+        try {
+          var rawQueue = window.localStorage.getItem('pmb_bg_sync_queue_v1');
+          if (rawQueue) {
+            var parsed = JSON.parse(rawQueue);
+            if (Array.isArray(parsed) && parsed.length > 0 && syncText) {
+              syncText.textContent =
+                parsed.length +
+                ' action(s) en attente de synchronisation automatique dès le retour de la connexion.';
+            }
+          }
+        } catch (e) {
+          // Ignorer erreur lecture stockage local
+        }
+
+        if (retryBtn) {
+          retryBtn.addEventListener('click', function () {
+            window.location.href = '/';
+          });
+        }
+
+        function handleBackOnline() {
+          if (statusBox) statusBox.classList.add('online');
+          if (statusTitle) statusTitle.textContent = 'Connexion rétablie — Redirection...';
+          if (statusDesc) {
+            statusDesc.textContent =
+              'Le réseau est à nouveau disponible. Rechargement du portail PMB GROUP SARL et synchronisation en cours.';
+          }
+          setTimeout(function () {
+            window.location.href = '/';
+          }, 900);
+        }
+
+        window.addEventListener('online', handleBackOnline);
+      })();
+    </script>
+  </body>
+</html>

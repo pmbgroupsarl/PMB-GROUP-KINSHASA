@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  --pmb-dark-bg: #121212;
+  --pmb-anthracite: #262626;
+  --pmb-surface-elevated: #1c1c1e;
+  --pmb-blue-horizon: #229ed9;
+  --pmb-champagne-gold: #c5b358;
+  --pmb-garnet-red: #800020;
+  --pmb-text-primary: #f4f4f5;
+  --pmb-text-secondary: #a1a1aa;
+  --pmb-border-subtle: rgba(255, 255, 255, 0.08);
+  --pmb-header-bg: rgba(18, 18, 18, 0.92);
+  --pmb-footer-bg: rgba(14, 14, 15, 0.92);
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-festive: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root[data-theme="festive"] {
+  --pmb-dark-bg: #121212;
+  --pmb-anthracite: #262626;
+  --pmb-surface-elevated: #1c1c1e;
+  --pmb-blue-horizon: #229ed9;
+  --pmb-champagne-gold: #c5b358;
+  --pmb-garnet-red: #800020;
+  --pmb-text-primary: #f4f4f5;
+  --pmb-text-secondary: #d4d4d8;
+  --pmb-border-subtle: rgba(197, 179, 88, 0.22);
+  --pmb-header-bg: rgba(18, 18, 18, 0.92);
+  --pmb-footer-bg: rgba(14, 14, 15, 0.92);
+}
+
+:root[data-theme="eco"] {
+  --pmb-dark-bg: #0d1712;
+  --pmb-anthracite: #182921;
+  --pmb-surface-elevated: #13221b;
+  --pmb-blue-horizon: #229ed9;
+  --pmb-champagne-gold: #c5b358;
+  --pmb-garnet-red: #800020;
+  --pmb-text-primary: #ecfdf5;
+  --pmb-text-secondary: #a7f3d0;
+  --pmb-border-subtle: rgba(52, 211, 153, 0.16);
+  --pmb-header-bg: rgba(13, 23, 18, 0.94);
+  --pmb-footer-bg: rgba(10, 18, 14, 0.95);
+}
+
+:root[data-theme="light"] {
+  --pmb-dark-bg: #f4f6f9;
+  --pmb-anthracite: #ffffff;
+  --pmb-surface-elevated: #ffffff;
+  --pmb-blue-horizon: #229ed9;
+  --pmb-champagne-gold: #9a7d22;
+  --pmb-garnet-red: #800020;
+  --pmb-text-primary: #18181b;
+  --pmb-text-secondary: #52525b;
+  --pmb-border-subtle: rgba(15, 23, 42, 0.12);
+  --pmb-header-bg: rgba(255, 255, 255, 0.94);
+  --pmb-footer-bg: #e9edf3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--pmb-dark-bg);
+    color: var(--pmb-text-primary);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-festive {
+    font-family: var(--font-festive);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pmb-shell-theme {
+  background-color: var(--pmb-dark-bg);
+  color: var(--pmb-text-primary);
+}
+
+.festive-gold-border {
+  border-color: rgba(197, 179, 88, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 179, 0.14),
+    0 0 22px -10px rgba(197, 179, 88, 0.25);
+}
+
+@keyframes pmbSnowFall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(14px, 72px, 0);
+    opacity: 0;
+  }
+}
+
+.pmb-snowflake {
+  animation: pmbSnowFall var(--snow-dur, 6s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes pmbLogoSheen {
+  0%,
+  15% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  65% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.pmb-logo-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 45%,
+    rgba(34, 158, 217, 0.28) 65%,
+    transparent 100%
+  );
+  animation: pmbLogoSheen 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.carousel-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.carousel-card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .carousel-card-3d {
+    transition: opacity 150ms linear;
+  }
+  .pmb-snowflake {
+    animation: none;
+    opacity: 0.35;
+  }
+  .pmb-logo-sheen::after {
+    animation: none;
+    display: none;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body.pmb-print-registration #fondation,
+  body.pmb-print-registration #portail {
+    display: none !important;
+  }
+  body.pmb-print-fondation #inscription,
+  body.pmb-print-fondation #portail {
+    display: none !important;
+  }
+  body.pmb-print-portal #inscription,
+  body.pmb-print-portal #fondation {
+    display: none !important;
+  }
+  .print-certificate {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}

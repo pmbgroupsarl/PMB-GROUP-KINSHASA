@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "PMB GROUP SARL — Plateforme Multisectorielle",
+  "short_name": "PMB GROUP",
+  "description": "PMB GROUP SARL à Kinshasa (RDC) : Shop, Store, Transport, Immobilier, Events et Fondation.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#121212",
+  "background_color": "#121212",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

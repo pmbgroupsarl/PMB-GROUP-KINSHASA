@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import express from 'express';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 
 dotenv.config();
@@ -434,7 +434,14 @@ Consignes de réponse :
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  const defaultJsonParser = express.json({ limit: '2mb' });
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path === '/api/cms' || req.path === '/api/upload') {
+      next();
+      return;
+    }
+    defaultJsonParser(req, res, next);
+  });
 
   // Santé API & Vérification de conformité backend
   app.get('/api/health', (_req: Request, res: Response) => {
@@ -492,7 +499,7 @@ async function startServer() {
     res.json({ cms: store.cms || null });
   });
 
-  app.put('/api/cms', express.json({ limit: '4mb' }), (req: Request, res: Response) => {
+  app.put('/api/cms', express.json({ limit: '25mb' }), (req: Request, res: Response) => {
     const body = req.body as Partial<ServerCmsBranchContent> | null;
     if (!body || typeof body !== 'object') {
       res.status(400).json({ error: 'Payload CMS invalide.' });
@@ -1178,6 +1185,22 @@ async function startServer() {
       }
     }
   );
+
+  // Gestion structurée des erreurs de taille de requête (413) et JSON invalide (400)
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    const httpErr = err as { type?: string; status?: number; statusCode?: number; message?: string } | null;
+    if (httpErr && (httpErr.type === 'entity.too.large' || httpErr.status === 413 || httpErr.statusCode === 413)) {
+      res.status(413).json({
+        error: 'Requête trop volumineuse. Réduisez la taille du fichier ou utilisez un lien média externe.',
+      });
+      return;
+    }
+    if (httpErr && httpErr.type === 'entity.parse.failed') {
+      res.status(400).json({ error: 'Format JSON invalide.' });
+      return;
+    }
+    next(err);
+  });
 
   // Montage Vite en développement ou fichiers statiques dist/ en production
   if (process.env.NODE_ENV !== 'production') {
